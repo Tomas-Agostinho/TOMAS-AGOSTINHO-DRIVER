@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Tomás Agostinho Driver",
+    "slug": "tomas-agostinho-driver",
+    "version": "2.0.8",
+    "orientation": "portrait",
+    "icon": "./assets/driver-icon-square.png",
+    "android": {
+      "package": "ao.tomas.agostinho.driver",
+      "versionCode": 15,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/driver-icon-square.png",
+        "backgroundColor": "#F7FBF8"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "ao.tomas.agostinho.driver",
+      "buildNumber": "2.0.8"
+    },
+    "plugins": [
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/driver-courier-tomas.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#F7FBF8"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "A TOMÁS AGOSTINHO DRIVER usa a sua localização durante uma entrega ativa para permitir que o cliente e a loja acompanhem a rota em tempo real."
+        }
+      ]
+    ],
+    "owner": "tomas-agostinho-lj-online",
+    "extra": {
+      "eas": {
+        "projectId": "147c2be2-f325-48d8-924f-79c0954734d5"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/147c2be2-f325-48d8-924f-79c0954734d5",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    }
+  }
+}
