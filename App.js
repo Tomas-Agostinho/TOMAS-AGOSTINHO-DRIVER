@@ -320,6 +320,7 @@ export default function App(){
    if(currentTokenRef.current!==sessionToken)return;
    // New URI on every edit prevents Android/iOS from showing a cached old photo.
    const destination=new ExpoFile(Paths.document,`tomas-motorista-perfil-${account}-${Date.now()}.${extension}`);
+   destination.create({intermediates:true});
    destination.write(prepared.base64,{encoding:'base64'});
    if(!destination.exists)throw new Error('Não foi possível guardar a fotografia no dispositivo.');
    await AsyncStorage.setItem(storageKey,destination.uri);
