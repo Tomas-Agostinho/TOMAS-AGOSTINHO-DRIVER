@@ -1,7 +1,7 @@
 name: Validar integração FCM Android
 on:
   push:
-    branches: [feat/notificacoes-push-fcm]
+    branches: [main, feat/notificacoes-push-fcm, fix/sessao-mensagens]
 jobs:
   validate:
     permissions:
