@@ -37,7 +37,8 @@
         {
           "locationWhenInUsePermission": "A TOMÁS AGOSTINHO DRIVER usa a sua localização durante uma entrega ativa para permitir que o cliente e a loja acompanhem a rota em tempo real."
         }
-      ]
+      ],
+      "expo-notifications"
     ],
     "owner": "tomas-agostinho-lj-online",
     "extra": {
