@@ -1,0 +1,20 @@
+name: Recovery app validation
+on:
+  push:
+    branches: [feat/recuperacao-acesso-email]
+  pull_request:
+    paths: ['App.js', 'RecoveryForm.js', '.github/workflows/recovery-validation.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test --if-present
+      - run: npx expo export --platform android --output-dir /tmp/recovery-android
+      - run: npx expo export --platform ios --output-dir /tmp/recovery-ios
