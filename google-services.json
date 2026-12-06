@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "785909191397",
+    "project_id": "tomas-agostinho-loja-vir-89ddb",
+    "storage_bucket": "tomas-agostinho-loja-vir-89ddb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:785909191397:android:9414f86ea8f64f8ce43a0c",
+        "android_client_info": {
+          "package_name": "ao.tomas.agostinho.driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXdHZbfBJ9-Bq4II2zfVuvaFfIRiCYFKA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
