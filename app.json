@@ -15,7 +15,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/driver-icon-square.png",
         "backgroundColor": "#F7FBF8"
-      }
+      },
+      "googleServicesFile": "./google-services.json"
     },
     "ios": {
       "bundleIdentifier": "ao.tomas.agostinho.driver",
