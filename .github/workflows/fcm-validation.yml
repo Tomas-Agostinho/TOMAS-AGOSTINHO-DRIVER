@@ -11,7 +11,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx expo install expo-notifications
+      - run: npx expo install expo-notifications expo-crypto
       - run: npx expo-doctor@latest
       - run: npx expo config --type introspect
       - run: npm test --if-present
