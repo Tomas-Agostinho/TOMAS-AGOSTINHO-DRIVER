@@ -15,7 +15,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/driver-icon-square.png",
         "backgroundColor": "#F7FBF8"
-      }
+      },
+      "googleServicesFile": "./google-services.json"
     },
     "ios": {
       "bundleIdentifier": "ao.tomas.agostinho.driver",
@@ -36,7 +37,8 @@
         {
           "locationWhenInUsePermission": "A TOMÁS AGOSTINHO DRIVER usa a sua localização durante uma entrega ativa para permitir que o cliente e a loja acompanhem a rota em tempo real."
         }
-      ]
+      ],
+      "expo-notifications"
     ],
     "owner": "tomas-agostinho-lj-online",
     "extra": {
