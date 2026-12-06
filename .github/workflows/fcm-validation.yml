@@ -4,6 +4,8 @@ on:
     branches: [feat/notificacoes-push-fcm]
 jobs:
   validate:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,3 +24,12 @@ jobs:
           path: |
             package.json
             package-lock.json
+      - name: Consolidar dependências validadas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Consolidar dependências Expo push validadas"
+            git push origin HEAD:feat/notificacoes-push-fcm
+          fi
