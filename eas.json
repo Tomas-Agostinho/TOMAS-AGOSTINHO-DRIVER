@@ -19,5 +19,13 @@
       "distribution": "internal",
       "channel": "preview"
     }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
+      }
+    }
   }
 }

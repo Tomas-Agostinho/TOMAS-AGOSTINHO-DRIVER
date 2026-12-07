@@ -1,0 +1,71 @@
+name: Preparar actualização Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_notes:
+        description: 'Descrição obrigatória da actualização para a Google Play'
+        required: true
+        type: string
+      submit_to_play:
+        description: 'Enviar o AAB para a faixa interna da Google Play como rascunho'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validar, gerar AAB e preparar envio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v5
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Preparar Expo e EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar testes
+        run: node --test tests/*.test.cjs
+
+      - name: Validar versão Android
+        run: node -e "const a=require('./app.json').expo;if(!a.version||!Number.isInteger(a.android.versionCode))throw new Error('Versão Android inválida');console.log(a.version,a.android.versionCode)"
+
+      - name: Guardar descrição da actualização
+        env:
+          RELEASE_NOTES: ${{ inputs.release_notes }}
+        run: node -e "const fs=require('fs');const x=(process.env.RELEASE_NOTES||'').trim();if(!x)throw new Error('Descrição obrigatória');fs.writeFileSync('release-notes-pt-PT.txt',x+'\\n')"
+
+      - name: Gerar AAB
+        if: ${{ inputs.submit_to_play == false }}
+        run: eas build --platform android --profile production --non-interactive
+
+      - name: Gerar AAB e enviar para a Google Play
+        if: ${{ inputs.submit_to_play == true }}
+        run: eas build --platform android --profile production --non-interactive --auto-submit
+
+      - name: Arquivar descrição
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: descricao-google-play
+          path: release-notes-pt-PT.txt
+          if-no-files-found: error
