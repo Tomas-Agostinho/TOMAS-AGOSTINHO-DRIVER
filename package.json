@@ -1,6 +1,6 @@
 {
   "name": "tomas-agostinho-driver",
-  "version": "2.0.8",
+  "version": "2.0.10",
   "private": true,
   "scripts": {
     "start": "node iniciar-motorista.cjs",
