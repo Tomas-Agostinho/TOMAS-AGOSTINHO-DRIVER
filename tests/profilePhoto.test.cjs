@@ -28,7 +28,7 @@ async function scenario({cancel=false,networkError=false,size=0,switched=false}=
   setBusy:v=>busyStates.push(v),
   DocumentPicker:{getDocumentAsync:async()=>({canceled:cancel,assets:[{uri:'file:///cache/image.jpg',size}]})},
   fileToBase64:async()=>({base64:'/9j/AAAA'}),imageSize,imageDetails,Paths:{document:'file:///documents/'},
-  ExpoFile:class {constructor(path,name){this.uri=path+name;this.exists=false}write(data,options){assert.equal(options.encoding,'base64');writes.push(data);this.exists=true}},
+  ExpoFile:class {constructor(path,name){this.uri=path+name;this.exists=false}create(){}write(data,options){assert.equal(options.encoding,'base64');writes.push(data);this.exists=true}},
   AsyncStorage:{setItem:async(key,uri)=>writes.push({key,uri})},
   setLocalProfilePhoto:uri=>photos.push(uri),setDriver:()=>{},
   request:async(url,options)=>{requests.push({url,options});if(networkError)throw Error('Network request failed');return{driver:{id:'driver-1'}}},
@@ -46,7 +46,7 @@ async function scenario({cancel=false,networkError=false,size=0,switched=false}=
  assert.equal(success.alerts[0][0],'Fotografia atualizada');
  const cancelled=await scenario({cancel:true});assert.equal(cancelled.writes.length,0);assert.equal(cancelled.alerts.length,0);assert.equal(cancelled.busyStates.at(-1),false);
  const offline=await scenario({networkError:true});assert.equal(offline.photos.length,1);assert.equal(offline.alerts[0][0],'Fotografia guardada no telefone');
- const large=await scenario({size:6*1024*1024});assert.equal(large.writes.length,0);assert.match(large.alerts[0][1],/5 MB/);
+ const large=await scenario({size:6*1024*1024});assert.equal(large.writes.length,0);assert.equal(large.requests.length,0);assert.equal(large.alerts[0][0],'Editar foto');
  const switched=await scenario({switched:true});assert.equal(switched.writes.length,0);assert.equal(switched.requests.length,0);
  console.log('OK: URLs, autorização, formatos, gravação, envio, cancelamento, limite, erro de rede e troca de conta.');
 })().catch(e=>{console.error(e);process.exitCode=1});
