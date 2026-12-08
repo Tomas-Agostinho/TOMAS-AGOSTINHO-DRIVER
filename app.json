@@ -2,12 +2,12 @@
   "expo": {
     "name": "Tomás Agostinho Driver",
     "slug": "tomas-agostinho-driver",
-    "version": "2.0.11",
+    "version": "2.0.12",
     "orientation": "portrait",
     "icon": "./assets/driver-icon-square.png",
     "android": {
       "package": "ao.tomas.agostinho.driver",
-      "versionCode": 18,
+      "versionCode": 19,
       "permissions": [
         "ACCESS_COARSE_LOCATION",
         "ACCESS_FINE_LOCATION"
@@ -20,7 +20,7 @@
     },
     "ios": {
       "bundleIdentifier": "ao.tomas.agostinho.driver",
-      "buildNumber": "2.0.11"
+      "buildNumber": "2.0.12"
     },
     "plugins": [
       "expo-secure-store",

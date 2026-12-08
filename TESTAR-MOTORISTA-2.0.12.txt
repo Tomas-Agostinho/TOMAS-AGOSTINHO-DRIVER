@@ -1,0 +1,23 @@
+TOMÁS AGOSTINHO DRIVER 2.0.12 — PRÉVIA PARA TESTE
+
+Esta versão é apenas para teste no Expo. Ainda não foi enviada ao GitHub,
+Railway ou Google Play.
+
+COMO ABRIR
+1. Extraia todo o conteúdo do ZIP para uma pasta.
+2. Abra essa pasta no terminal.
+3. Execute: npm install
+4. Execute: npm run start:clean
+5. Leia o código QR com o Expo Go.
+
+O QUE TESTAR
+- Abrir o GPS e ver as ruas da zona actual, com a pesquisa no topo do
+  próprio mapa. Autorize o acesso à localização para centrar o mapa.
+- Abrir a localização recebida do cliente.
+- Iniciar a rota e acompanhar o trajeto no GPS do aplicativo.
+- Pesquisa territorial no GPS sem alterar a rota ativa.
+- Aviso especial quando o pedido for pago no momento da entrega.
+- Confirmação da entrega somente depois do pagamento e da validação da loja.
+- Login, perfil, notificações e histórico.
+
+As dependências foram verificadas e o npm audit não encontrou vulnerabilidades.

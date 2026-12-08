@@ -1,5 +1,11 @@
 # Atualização do motorista
 
+## Motorista 2.0.12 · código 19
+
+- Navegação preservada no modo de percurso, seguindo a rota até à localização enviada pelo cliente.
+- Pesquisa territorial e mapa continuam disponíveis como apoio, sem substituir o fluxo principal da rota.
+- Dependências de segurança atualizadas e auditoria concluída sem vulnerabilidades conhecidas.
+
 - A opção Localização/Aguardar localização abre uma lista numerada por cliente,
   com pedido, endereço, estado e distância aproximada em linha reta.
   Tocar na linha apenas mostra o mapa. Pode voltar à lista e comparar clientes

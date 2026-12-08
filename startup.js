@@ -7,10 +7,4 @@ async function fetchWithTimeout(url,options={},fetchImpl=globalThis.fetch,timeou
   return await Promise.race([(async()=>{const r=await fetchImpl(url,{...options,signal:controller.signal});return {ok:r.ok,status:r.status,body:await r.text()}})(),timeout]);
  }finally{clearTimeout(timer)}
 }
-async function restoreDriverSession(storage,key,sessionKey,limitMs){
- const [tokenRaw,sessionRaw]=await Promise.all([storage.getItem(key),storage.getItem(sessionKey)]);
- const session=Number(sessionRaw||0);
- if(session&&Date.now()-session>limitMs){await storage.multiRemove([key,sessionKey]);return {token:'',expired:true}}
- return {token:typeof tokenRaw==='string'?tokenRaw.trim():'',expired:false};
-}
-module.exports={fetchWithTimeout,restoreDriverSession};
+module.exports={fetchWithTimeout};
