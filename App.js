@@ -9,6 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import {createSessionStore} from './sessionStore';
 import * as DocumentPicker from 'expo-document-picker';
+import {chooseMediaSource} from './mediaSource';
 import * as FileSystem from 'expo-file-system/legacy';
 import {File as ExpoFile,Paths} from 'expo-file-system';
 import * as Location from 'expo-location';
@@ -395,7 +396,7 @@ export default function App(){
  function endEmergency(){if(!emergencyId)return;Alert.alert('Encerrar SOS','Encerrar a emergência e parar a partilha da localização?',[{text:'Continuar SOS',style:'cancel'},{text:'Encerrar SOS',onPress:async()=>{try{await request(`/api/driver/emergency/${emergencyId}/resolve`,{method:'POST',body:'{}',queueWhenOffline:false});setEmergencyId('')}catch(e){Alert.alert('SOS','Não foi possível concluir. Tente novamente.')}}}]);}
 
 
- async function pickImage(label,setter,maxMB=5){try{const p=await DocumentPicker.getDocumentAsync({type:['image/jpeg','image/png','image/webp','image/*'],copyToCacheDirectory:true,multiple:false});if(p.canceled)return;const a=p.assets?.[0];if(!a)return;const size=Number(a.size||0);if(size<=0)throw new Error(`Selecione uma imagem válida para ${label}.`);if(size>maxMB*1024*1024)throw new Error(`${label} deve ter no máximo ${maxMB} MB.`);const file=await fileToBase64(a);setter(file)}catch(e){Alert.alert(label,'Não foi possível concluir. Tente novamente.')}}
+ async function pickImage(label,setter,maxMB=5){try{const a=await chooseMediaSource({allowFile:true,imageOnly:true});if(!a)return;const size=Number(a.size||0);if(size<=0)throw new Error(`Selecione uma imagem válida para ${label}.`);if(size>maxMB*1024*1024)throw new Error(`${label} deve ter no máximo ${maxMB} MB.`);const file=await fileToBase64(a);setter(file)}catch(e){Alert.alert(label,'Não foi possível concluir. Tente novamente.')}}
  async function editProfilePhoto(){
   if(busy)return;
   const account=photoStorageId(driver),storageKey=photoUriKey(driver),sessionToken=token;
@@ -403,9 +404,8 @@ export default function App(){
   try{
    setBusy(true);
    if(!account||!storageKey)throw new Error('Entre novamente para identificar a conta do motorista.');
-   const picked=await DocumentPicker.getDocumentAsync({type:'image/*',copyToCacheDirectory:true,multiple:false});
-   if(picked.canceled)return;
-   const asset=picked.assets?.[0];
+   const asset=await chooseMediaSource();
+   if(!asset)return;
    if(!asset?.uri)throw new Error('Não foi possível abrir a fotografia selecionada.');
    if(Number(asset.size||0)>5*1024*1024)throw new Error('A fotografia deve ter no máximo 5 MB.');
    const prepared=await fileToBase64(asset);

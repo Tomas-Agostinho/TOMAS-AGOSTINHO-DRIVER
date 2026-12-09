@@ -26,7 +26,7 @@ async function scenario({cancel=false,networkError=false,size=0,switched=false}=
   currentTokenRef:{current:switched?'other':'session'},
   photoStorageId:()=> 'driver-1',photoUriKey:()=> 'photo:driver-1',
   setBusy:v=>busyStates.push(v),
-  DocumentPicker:{getDocumentAsync:async()=>({canceled:cancel,assets:[{uri:'file:///cache/image.jpg',size}]})},
+  chooseMediaSource:async()=>cancel?null:{uri:'file:///cache/image.jpg',size},
   fileToBase64:async()=>({base64:'/9j/AAAA'}),imageSize,imageDetails,Paths:{document:'file:///documents/'},
   ExpoFile:class {constructor(path,name){this.uri=path+name;this.exists=false}create(){}write(data,options){assert.equal(options.encoding,'base64');writes.push(data);this.exists=true}},
   AsyncStorage:{setItem:async(key,uri)=>writes.push({key,uri})},
