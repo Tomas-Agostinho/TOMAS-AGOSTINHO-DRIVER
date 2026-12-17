@@ -1,5 +1,7 @@
 name: Preparar versão iOS
 on:
+  push:
+    branches: [release/ios-build-candidate]
   workflow_dispatch:
 permissions:
   contents: read
