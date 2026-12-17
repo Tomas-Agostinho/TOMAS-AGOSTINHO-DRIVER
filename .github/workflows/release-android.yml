@@ -1,6 +1,8 @@
 name: Preparar actualização Android
 
 on:
+  push:
+    branches: [release/android-build-candidate]
   workflow_dispatch:
     inputs:
       release_notes:
@@ -51,15 +53,15 @@ jobs:
 
       - name: Guardar descrição da actualização
         env:
-          RELEASE_NOTES: ${{ inputs.release_notes }}
+          RELEASE_NOTES: ${{ inputs.release_notes || 'Correções de interface e tradução; candidato de produção para validação.' }}
         run: node -e "const fs=require('fs');const x=(process.env.RELEASE_NOTES||'').trim();if(!x)throw new Error('Descrição obrigatória');fs.writeFileSync('release-notes-pt-PT.txt',x+'\\n')"
 
       - name: Gerar AAB
-        if: ${{ inputs.submit_to_play == false }}
+        if: ${{ github.event_name == 'push' || inputs.submit_to_play == false }}
         run: eas build --platform android --profile production --non-interactive
 
       - name: Gerar AAB e enviar para a Google Play
-        if: ${{ inputs.submit_to_play == true }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.submit_to_play == true }}
         run: eas build --platform android --profile production --non-interactive --auto-submit
 
       - name: Arquivar descrição
