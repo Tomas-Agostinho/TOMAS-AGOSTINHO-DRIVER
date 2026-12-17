@@ -1,7 +1,7 @@
 name: Multilingual validation
 on:
   push:
-    branches: [fix/multilingual-translation]
+    branches: [main, 'fix/**']
   pull_request:
     branches: [main]
 permissions:
