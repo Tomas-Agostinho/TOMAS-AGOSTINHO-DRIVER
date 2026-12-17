@@ -1,0 +1,27 @@
+name: Preparar versão iOS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-release-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: npm test
+      - run: npx expo export --platform ios --output-dir validation-ios
+      - name: Gerar candidato iOS sem submissão
+        run: eas build --platform ios --profile production --non-interactive
