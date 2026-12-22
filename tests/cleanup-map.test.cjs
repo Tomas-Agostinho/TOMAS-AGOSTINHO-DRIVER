@@ -15,7 +15,7 @@ assert.equal(visibleRows([{id:'A1',archivedAt:'2026-10-20'}],hiddenRecycle,'recy
 assert.notEqual(rowKey(rows[0]),rowKey(rows[1]));
 const app=fs.readFileSync(require.resolve('../App.js'),'utf8');
 const lines=app.split('\n').filter(l=>/^const (routedLeafletHtml|centeredRoutedLeafletHtml|layeredRoutedLeafletHtml)=/.test(l)).join('\n');
-const start=app.indexOf('function displayMapHtml('),end=app.indexOf('function TomasLeafletMap(',start);
+const start=app.indexOf('function displayMapHtml('),end=app.indexOf('function LegacyTomasLeafletMap(',start);
 const ctx={};vm.createContext(ctx);vm.runInContext(lines+'\n'+app.slice(start,end)+'\nthis.getHtml=displayMapHtml;',ctx);
 const mini=ctx.getHtml('satellite',true),full=ctx.getHtml('satellite',false);
 assert.ok(mini.includes('zoomControl:false,attributionControl:false'));

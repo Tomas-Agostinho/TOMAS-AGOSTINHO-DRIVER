@@ -1,0 +1,11 @@
+TOMÁS AGOSTINHO DRIVER 2.0.13 — GPS TOMÁS PRO
+
+1. Aceite uma rota e abra a localização do cliente.
+2. Toque em “Iniciar rota no aplicativo”.
+3. Confirme a linha da rota e a indicação da próxima manobra.
+4. Troque entre Ruas, Satélite, Híbrido e Noturno.
+5. Minimize e maximize o mapa.
+6. Confirme que a distância, os minutos restantes e a hora prevista são atualizados durante o percurso.
+
+Android: versão 2.0.13, código 20.
+iOS: versão e build 2.0.13.
